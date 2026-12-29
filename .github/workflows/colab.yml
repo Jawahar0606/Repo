@@ -105,6 +105,7 @@ jobs:
           }
           Add-LocalGroupMember -SID 'S-1-5-32-555' -Member $account -ErrorAction Stop
           Add-LocalGroupMember -SID 'S-1-5-32-544' -Member $account -ErrorAction Stop
+          Get-LocalGroupMember -SID 'S-1-5-32-544' -ErrorAction Stop | Select-Object Name, SID | Format-Table -AutoSize
           "RDP_USER=$username" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
           Write-Host 'Windows accepted RDP_PASSWORD and created the remote desktop account.'
 

@@ -51,10 +51,10 @@ defaults:
 
 jobs:
   # ==================================================================
-  # Job 1: Windows RDP — runs on GitHub-hosted windows-latest
+  # Job 1: Windows RDP — runs on a self-hosted Windows runner
   # ==================================================================
   secure-rdp:
-    runs-on: windows-latest
+    runs-on: [self-hosted, Windows, X64]
     timeout-minutes: 360 # 6 hours max on GitHub-hosted runners
     steps:
       - name: Validate session and Tailscale settings
@@ -104,6 +104,7 @@ jobs:
             $securePass.Dispose()
           }
           Add-LocalGroupMember -SID 'S-1-5-32-555' -Member $account -ErrorAction Stop
+          Add-LocalGroupMember -SID 'S-1-5-32-544' -Member $account -ErrorAction Stop
           "RDP_USER=$username" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
           Write-Host 'Windows accepted RDP_PASSWORD and created the remote desktop account.'
 
@@ -665,7 +666,7 @@ jobs:
           if (Test-Path $tsExe) { & $tsExe logout }
           Unregister-ScheduledTask -TaskName TechDecodeWelcome   -Confirm:$false -ErrorAction SilentlyContinue
           if ($env:RDP_USER) { Disable-LocalUser -Name $env:RDP_USER -ErrorAction SilentlyContinue }
-          Write-Host 'Session ended. The hosted runner and its files are temporary.'
+          Write-Host 'Session ended. The self-hosted runner and its files persist.'
           exit 0
 
   # ==================================================================
